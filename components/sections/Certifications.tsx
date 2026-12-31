@@ -132,7 +132,9 @@ export function CertificationsAndStack({
           </div>
         )}
 
-        <p className="text-sm text-slate-300">Course completions, internship documents and professional programs are listed separately. Issuer verification is linked only where a credential-specific URL is available.</p>
+        <p className="mt-6 text-center text-xs sm:text-sm text-slate-300 max-w-3xl mx-auto">
+          Course completions, internship documents and professional programs are listed separately. Issuer verification is linked only where a credential-specific URL is available.
+        </p>
         {/* Certificate Cards Grid */}
         <div className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">

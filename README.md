@@ -14,9 +14,9 @@
 ## Overview
 
 > **Live Website:** [https://hammad986.me](https://hammad986.me)  
-> **Role:** AI/ML Engineer and Full-Stack Developer  
+> **Ventures:** Founder of [**Paperplane PDF**](https://paperplanepdf.me) & [**Aetherion Labs**](https://aetherionlabs.qzz.io)  
+> **Current Role:** Full Stack & AI Software Development Intern at [**Sorsiri**](https://sorsiri.in) *(Dec 2026 – Present · Ongoing 3-Month Internship)*  
 > **Education:** B.Tech in Computer Science & Business Systems (CSBS, 2023–2027)  
-> **Status:** Open to full-time, contract, and high-impact engineering roles  
 
 This repository contains the production source code for the personal portfolio of **Muhammed Hammad (hammad986)**. It is a high-performance Next.js application built with static export (`output: "export"`), Cloudflare Pages deployment, semantic HTML5, Schema.org JSON-LD structured data, and responsive design tailored for mobile, tablet, and desktop viewports.
 
@@ -143,6 +143,9 @@ The repository includes `.node-version`, `.nvmrc`, `public/_headers`, and `publi
 ## Contact & Profiles
 
 - **Website**: [hammad986.me](https://hammad986.me)
+- **Paperplane PDF**: [paperplanepdf.me](https://paperplanepdf.me)
+- **Aetherion Labs**: [aetherionlabs.qzz.io](https://aetherionlabs.qzz.io)
+- **Sorsiri (Ongoing Intern)**: [sorsiri.in](https://sorsiri.in)
 - **Email**: [mdhammad2906@gmail.com](mailto:mdhammad2906@gmail.com)
 - **LinkedIn**: [linkedin.com/in/hammad986](https://www.linkedin.com/in/hammad986/)
 - **GitHub**: [@hammad986](https://github.com/hammad986)

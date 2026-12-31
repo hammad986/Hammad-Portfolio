@@ -90,16 +90,16 @@ export function CertificateModal({
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-cyan-500/20 bg-[#0C132C] px-5 py-3.5">
-          <div className="flex items-center gap-3">
-            <span className="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1 font-mono text-xs font-bold text-cyanCore">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/20 bg-[#0C132C] px-4 sm:px-5 py-3.5">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <span className="hidden sm:inline-block shrink-0 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1 font-mono text-xs font-bold text-cyanCore">
               {certificate.category}
             </span>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-white tracking-tight line-clamp-1">
                 {certificate.title}
               </h2>
-              <p className="text-xs text-slate-400 font-mono">{certificate.issuer}</p>
+              <p className="text-xs text-slate-400 font-mono truncate">{certificate.issuer}</p>
             </div>
           </div>
 

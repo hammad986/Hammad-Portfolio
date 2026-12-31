@@ -22,9 +22,9 @@ export function About() {
           {/* Engineering Profile Card */}
           <motion.div
             initial={false}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45 }}
             className="flex flex-col justify-between rounded-3xl border border-cyan-500/20 bg-[#080E21] p-6 sm:p-7 shadow-[0_20px_70px_rgba(5,8,20,0.8)]"
           >
             <div className="space-y-4">
@@ -42,7 +42,7 @@ export function About() {
                 I build end-to-end software systems that combine mathematical AI foundations with high-velocity product execution. 
               </p>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-400 font-normal">
-                My portfolio covers document extraction, video question answering, computer vision and client-side web tools. Project pages describe the available implementation, screenshots and links. Benchmarks are included only when their methodology is documented.
+                My portfolio spans live privacy-first SaaS products like Paperplane PDF (paperplanepdf.me), ongoing Full Stack &amp; AI engineering at Sorsiri (sorsiri.in), document extraction, video question answering, and desktop computer vision. Project pages describe available implementations, screenshots, and honest trade-offs.
               </p>
             </div>
 
@@ -57,9 +57,9 @@ export function About() {
           {/* 3 Core Production Tenets */}
           <motion.div
             initial={false}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.08 }}
             className="grid gap-3 sm:grid-cols-3"
           >
             {[

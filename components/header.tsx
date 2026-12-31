@@ -49,7 +49,7 @@ export function Header() {
       <header className="fixed left-0 right-0 top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4">
         <nav
           className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2 sm:py-2.5 transition-all duration-300",
+            "mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 sm:px-4 py-2 sm:py-2.5 transition-all duration-300",
             scrolled
               ? "border-cyan-500/25 bg-[#080E21]/95 shadow-[0_20px_60px_rgba(5,8,20,0.9),0_0_30px_rgba(0,242,254,0.12)] backdrop-blur-xl"
               : "border-cyan-500/15 bg-[#080E21]/75 shadow-lg backdrop-blur-md"
@@ -93,14 +93,14 @@ export function Header() {
           </div>
 
           {/* Quick Action Dock */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* FAQ Assistant Button */}
             <button
               onClick={() => {
                 sounds.playClick();
                 setIsAiAssistantOpen(true);
               }}
-              className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
+              className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 sm:px-3 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
               title="Open Portfolio FAQ"
               aria-label="Open Portfolio FAQ"
             >
@@ -151,7 +151,7 @@ export function Header() {
             </button>
 
             {/* Resume Button */}
-            <Link
+            <a
               href="/assets/Muhammed_Hammad_S_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
@@ -164,7 +164,7 @@ export function Header() {
             >
               <Download className="h-3.5 w-3.5" />
               <span>Resume</span>
-            </Link>
+            </a>
 
             {/* Mobile Drawer Button */}
             <button
@@ -222,7 +222,7 @@ export function Header() {
                   <Terminal className="h-3.5 w-3.5 text-bluecore" />
                   CLI
                 </button>
-                <Link
+                <a
                   href="/assets/Muhammed_Hammad_S_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -230,8 +230,8 @@ export function Header() {
                   className="rounded-xl bg-white py-2.5 text-xs font-semibold text-[#050814] flex items-center justify-center gap-1.5"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Resume
-                </Link>
+                  <span>Resume</span>
+                </a>
               </div>
             </div>
           </div>

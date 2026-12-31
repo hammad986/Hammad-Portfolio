@@ -7,9 +7,11 @@ import {
   Code2,
   Copy,
   Github,
+  Globe,
   Instagram,
   Linkedin,
   Phone,
+  Rocket,
   ShieldCheck,
   Mail
 } from "lucide-react";
@@ -80,6 +82,34 @@ export function Contact() {
 
             {/* Links List */}
             <div className="space-y-2.5 text-sm">
+              <Link
+                href={socials.paperplane}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sounds.playHover()}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-cyan-500/25 bg-[#0C132C] p-3 text-slate-200 hover:border-cyan-400 hover:text-white transition"
+              >
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
+                  <Rocket className="h-4 w-4 text-cyanCore shrink-0" />
+                  <span>paperplanepdf.me</span>
+                </div>
+                <span className="text-xs text-cyanCore font-medium">Founder · Live SaaS</span>
+              </Link>
+
+              <Link
+                href={socials.aetherion}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sounds.playHover()}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-500/25 bg-[#0C132C] p-3 text-slate-200 hover:border-emerald-400 hover:text-white transition"
+              >
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
+                  <Globe className="h-4 w-4 text-emeraldCore shrink-0" />
+                  <span>aetherionlabs.qzz.io</span>
+                </div>
+                <span className="text-xs text-emeraldCore font-medium">Studio</span>
+              </Link>
+
               <Link
                 href={socials.github}
                 target="_blank"

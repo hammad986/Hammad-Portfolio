@@ -112,7 +112,9 @@ export const socials = {
   rawEmail: "mdhammad2906@gmail.com",
   phone: "+91 6369740522",
   portfolio: "https://hammad986.me",
-  aetherion: "https://aetherionlabs.qzz.io"
+  aetherion: "https://aetherionlabs.qzz.io",
+  paperplane: "https://paperplanepdf.me",
+  sorsiri: "https://sorsiri.in"
 };
 
 export const navItems = [
@@ -130,9 +132,9 @@ export const focusAreas = [
     icon: Workflow,
     color: "from-blue-500/20 to-cyan-500/20",
     items: [
-      "Aetherion AI Autonomous Agents",
-      "Advanced Multimodal Video QA System",
-      "Enterprise AI Workflow Automations"
+      "Paperplane PDF — 44-Tool SaaS (paperplanepdf.me)",
+      "Full-Stack & AI Systems @ Sorsiri (Ongoing Intern)",
+      "Aetherion Labs B2B Engineering Studio"
     ]
   },
   {
@@ -158,6 +160,59 @@ export const focusAreas = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: "paperplane-pdf",
+    title: "Paperplane PDF",
+    type: "SaaS & AI Document Platform",
+    category: "saas",
+    badge: "Founder · Live SaaS",
+    description:
+      "Privacy-first 44-tool online PDF workspace, interactive Advanced Studio canvas editor, and AI Document Intelligence platform founded and built at paperplanepdf.me.",
+    longDescription:
+      "Paperplane PDF is a full-scale privacy-first PDF and document intelligence SaaS offering 44 specialized tools across 7 suites (Organize, Convert, Edit, Sign & Protect, PDF Intelligence, Optimize, and Photo & Exam). It pairs a browser-local execution mode (keeping supported files on-device without uploading) with an interactive Advanced Studio canvas editor, cited AI Document Intelligence (Chat, Smart Metadata Extraction, Summarizer, Translate), PWA installability, and Razorpay plan tiers.",
+    problem:
+      "Online PDF editors commonly force simple document edits onto opaque third-party servers, bury basic features behind aggressive paywalls, or break completely on compact mobile screens.",
+    solution:
+      "Founded and architected a hybrid workspace uniting browser-local processing for privacy-sensitive PDF operations with temporary encrypted server workers for AI Document Intelligence, inside a unified Cmd+K and mobile-first UI.",
+    impactMetrics: [
+      "44 live PDF, security, and exam-photo tools across 7 suites",
+      "Dual browser-local processing toggle + ephemeral server AI workers",
+      "Live production SaaS deployed at paperplanepdf.me"
+    ],
+    architectureSvg: "/assets/svg/paperplane_pdf_architecture.svg",
+    image: "/assets/paperplane-pdf/01-tool-desk.webp",
+    gallery: [
+      "/assets/paperplane-pdf/01-tool-desk.webp",
+      "/assets/paperplane-pdf/02-advanced-studio.webp",
+      "/assets/paperplane-pdf/03-ai-intelligence.webp",
+      "/assets/paperplane-pdf/04-privacy-masking.webp",
+      "/assets/paperplane-pdf/05-pricing.webp"
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Browser PDF Engine",
+      "HTML5 Canvas Studio",
+      "AI Document RAG",
+      "PWA",
+      "Razorpay"
+    ],
+    highlights: [
+      "Tool Desk with 44 workflows, Cmd+K global search, and instant category filtering",
+      "Advanced Studio multi-page canvas editor (Select, Text, Draw, Highlight, Redact, Sign, Export)",
+      "AI Document Intelligence for page-cited PDF Q&A, structured JSON/CSV extraction, and summaries",
+      "Privacy-first browser processing mode plus UIDAI Aadhaar masking and exam photo resizer"
+    ],
+    architecture:
+      "Hybrid Browser-Local Engine + Interactive Canvas Studio + Ephemeral AI Document Intelligence + PWA",
+    actions: [
+      {
+        type: "live",
+        label: "Launch Paperplane PDF",
+        href: "https://paperplanepdf.me"
+      }
+    ]
+  },
   {
     id: "dealflow-crm",
     title: "DealFlow CRM",
@@ -955,7 +1010,37 @@ export const certificatesList: CertificateItem[] = [
   }
 ];
 
-export const experience = [
+export type ExperienceItem = {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  isCurrent?: boolean;
+  period: string;
+  location: string;
+  detail: string;
+  skills: string[];
+  certId?: string;
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    role: "Full Stack & AI Software Development Intern",
+    company: "Sorsiri",
+    companyUrl: "https://sorsiri.in",
+    isCurrent: true,
+    period: "Dec 2026 – Present (Ongoing · 3-Month Internship)",
+    location: "Remote / Full-Stack AI",
+    detail:
+      "Currently completing a 3-month ongoing internship building full-stack web features and AI software engineering workflows for Sorsiri (sorsiri.in) — an AI ecosystem built around persistent brand voice, context memory, and content intelligence.",
+    skills: [
+      "Full-Stack Development",
+      "AI Engineering",
+      "TypeScript",
+      "Next.js",
+      "Python",
+      "LLM Workflows"
+    ]
+  },
   {
     role: "AI/ML Engineer Intern",
     company: "ThirdVizion",
@@ -1120,10 +1205,11 @@ export const terminalCommands = {
   clear      - Clear the console screen
   aetherion  - Sneak peek at Aetherion AI architecture`,
 
-  about: `Muhammed Hammad | AI/ML Engineer and Full-Stack GenAI Builder
+  about: `Muhammed Hammad | Founder of Paperplane PDF & AI/ML Full-Stack Engineer
 Location: India | Open for Global Remote and High-Impact Roles
-Focus: Engineering intelligent systems, autonomous agent swarms, and product-grade AI applications.
-See the Experience page and resume for the existing timeline. ThirdVizion dates are awaiting owner confirmation.`,
+Current Role: Full Stack & AI Software Development Intern @ Sorsiri (sorsiri.in, 3-month ongoing)
+Products: Founder of Paperplane PDF (paperplanepdf.me) & Aetherion Labs (aetherionlabs.qzz.io)
+Focus: Building production SaaS workspaces, document intelligence, and full-stack AI systems.`,
 
   skills: `AI & ML: Generative AI, RAG Systems, Autonomous Agents, LLM Fine-Tuning, OpenCV, Whisper
 Languages: Python, TypeScript, JavaScript, SQL, PHP, Bash
@@ -1144,6 +1230,9 @@ ${projects.map((p,i) => `${i+1}. ${p.title} - ${p.type}${p.demoStatus ? " (demo 
 
   contact: `Email: mdhammad2906@gmail.com
 Phone: +91 6369740522
+Paperplane PDF: https://paperplanepdf.me
+Aetherion Labs: https://aetherionlabs.qzz.io
+Sorsiri (Ongoing Intern): https://sorsiri.in
 GitHub: https://github.com/hammad986
 LinkedIn: https://www.linkedin.com/in/hammad986/
 Hugging Face: https://huggingface.co/hammad986

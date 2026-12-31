@@ -12,7 +12,7 @@ const handle = "hammad986";
 const defaultTitle =
   "Muhammed Hammad (hammad986) | AI/ML Engineer and Full-Stack Developer";
 const defaultDescription =
-  "Portfolio of Muhammed Hammad, also known as hammad986. AI/ML engineer and full-stack developer building production generative AI platforms, retrieval and agent systems, and web applications. Projects, experience, and verified certifications.";
+  "Portfolio of Muhammed Hammad (hammad986) — Founder of Paperplane PDF (paperplanepdf.me) & Aetherion Labs, and Full Stack & AI Software Development Intern at Sorsiri (sorsiri.in). Production generative AI platforms, SaaS tools, and full-stack engineering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,6 +35,10 @@ export const metadata: Metadata = {
     "hammad986 kaggle",
     "hammad986 linkedin",
     "hammad986.me",
+    "Paperplane PDF",
+    "paperplanepdf.me",
+    "Sorsiri",
+    "Aetherion Labs",
     "Muhammed Hammad",
     "Muhammed Hammad portfolio",
     "Muhammed Hammad S",
@@ -122,11 +126,16 @@ export default function RootLayout({
     name: personName,
     alternateName: [handle, "hammad986.me"],
     identifier: handle,
-    jobTitle: "AI/ML Engineer and Full-Stack Developer",
+    jobTitle: "AI/ML Engineer, Full-Stack Developer & Founder of Paperplane PDF",
     email: "mailto:mdhammad2906@gmail.com",
     telephone: "+91 6369740522",
     url: siteUrl,
     image: `${siteUrl}/assets/my_pic.webp`,
+    worksFor: {
+      "@type": "Organization",
+      name: "Sorsiri",
+      url: "https://sorsiri.in"
+    },
     sameAs: [
       "https://github.com/hammad986",
       "https://www.linkedin.com/in/hammad986/",
@@ -135,6 +144,8 @@ export default function RootLayout({
       "https://www.kaggle.com/mdhamd",
       "https://github.com/Aetherionlabs986",
       "https://aetherionlabs.qzz.io",
+      "https://paperplanepdf.me",
+      "https://sorsiri.in",
       "https://www.instagram.com/mud_.hammad"
     ],
     knowsAbout: [

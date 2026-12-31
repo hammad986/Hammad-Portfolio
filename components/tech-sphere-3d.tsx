@@ -14,34 +14,35 @@ interface TechItem {
 }
 
 const techSkills = [
+  { name: "Paperplane WASM", category: "SaaS", color: "#00F5A0" },
   { name: "Generative AI", category: "AI/ML", color: "#00F2FE" },
   { name: "Python 3", category: "Language", color: "#1E60FF" },
   { name: "LLM Agents", category: "AI/ML", color: "#00F5A0" },
   { name: "RAG Systems", category: "AI/ML", color: "#00F2FE" },
-  { name: "Next.js 15", category: "Frontend", color: "#FFFFFF" },
+  { name: "Next.js 15/16", category: "Frontend", color: "#FFFFFF" },
   { name: "TypeScript", category: "Language", color: "#38BDF8" },
   { name: "OpenCV", category: "Vision", color: "#00F5A0" },
   { name: "Three.js / WebGL", category: "3D", color: "#00F2FE" },
   { name: "Whisper AI", category: "Audio/ML", color: "#F59E0B" },
   { name: "LangChain", category: "AI/ML", color: "#F59E0B" },
   { name: "AWS SageMaker", category: "Cloud", color: "#FB923C" },
-  { name: "Oracle Cloud OCI", category: "Cloud", color: "#F87171" },
+  { name: "Oracle OCI", category: "Cloud", color: "#F87171" },
   { name: "Tailwind CSS", category: "Frontend", color: "#38BDF8" },
   { name: "Scikit-Learn", category: "Data", color: "#F59E0B" },
   { name: "NumPy & Pandas", category: "Data", color: "#60A5FA" },
   { name: "Ollama / Local LLM", category: "AI/ML", color: "#00F2FE" },
   { name: "PyQt Desktop", category: "Desktop", color: "#00F5A0" },
-  { name: "Vector Search", category: "AI/ML", color: "#38BDF8" },
+  { name: "FAISS Vector DB", category: "AI/ML", color: "#38BDF8" },
   { name: "Docker / CI/CD", category: "DevOps", color: "#00F2FE" },
-  { name: "SQL & MySQL", category: "Backend", color: "#60A5FA" },
-  { name: "REST APIs", category: "Backend", color: "#00F5A0" },
-  { name: "Gemini 2.0", category: "AI/ML", color: "#38BDF8" },
-  { name: "Claude 3.5", category: "AI/ML", color: "#F59E0B" },
+  { name: "SQL & PostgreSQL", category: "Backend", color: "#60A5FA" },
+  { name: "FastAPI / REST", category: "Backend", color: "#00F5A0" },
+  { name: "Gemini / Claude", category: "AI/ML", color: "#38BDF8" },
   { name: "PyTorch", category: "AI/ML", color: "#FB923C" }
 ];
 
 export function TechSphere3D() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [stageSize, setStageSize] = useState(320);
   const [items, setItems] = useState<TechItem[]>([]);
   const [activeItem, setActiveItem] = useState<TechItem | null>(null);
   const rotationRef = useRef({ rx: 0.002, ry: 0.003 });
@@ -49,23 +50,37 @@ export function TechSphere3D() {
   const lastMousePosRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    const radius = 165;
+    const el = containerRef.current;
+    if (!el) return;
+    const updateSize = () => {
+      const width = Math.floor(el.getBoundingClientRect().width);
+      if (width > 0) {
+        setStageSize(Math.min(Math.max(width, 220), 380));
+      }
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const radius = Math.round(stageSize * 0.34);
+  const center = stageSize / 2;
+
+  useEffect(() => {
     const count = techSkills.length;
-    const phi = Math.PI * (3 - Math.sqrt(5)); // Golden spiral angle
+    const phi = Math.PI * (3 - Math.sqrt(5));
 
     const initialItems: TechItem[] = techSkills.map((tech, i) => {
-      const y = 1 - (i / (count - 1)) * 2; // y goes from 1 to -1
+      const y = 1 - (i / (count - 1)) * 2;
       const radiusAtY = Math.sqrt(1 - y * y);
       const theta = phi * i;
 
-      const x = Math.cos(theta) * radiusAtY;
-      const z = Math.sin(theta) * radiusAtY;
-
       return {
         ...tech,
-        x: x * radius,
-        y: y * radius,
-        z: z * radius
+        x: Math.cos(theta) * radiusAtY,
+        y,
+        z: Math.sin(theta) * radiusAtY
       };
     });
 
@@ -84,24 +99,15 @@ export function TechSphere3D() {
         const sinY = Math.sin(ry);
 
         return prevItems.map((item) => {
-          // Rotate around Y axis
-          let x1 = item.x * cosY - item.z * sinY;
-          let z1 = item.z * cosY + item.x * sinY;
+          const x1 = item.x * cosY - item.z * sinY;
+          const z1 = item.z * cosY + item.x * sinY;
+          const y2 = item.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + item.y * sinX;
 
-          // Rotate around X axis
-          let y2 = item.y * cosX - z1 * sinX;
-          let z2 = z1 * cosX + item.y * sinX;
-
-          return {
-            ...item,
-            x: x1,
-            y: y2,
-            z: z2
-          };
+          return { ...item, x: x1, y: y2, z: z2 };
         });
       });
 
-      // Gradually damp user drag velocity back to ambient rotation
       if (!isDraggingRef.current) {
         rotationRef.current.rx += (0.0015 - rotationRef.current.rx) * 0.05;
         rotationRef.current.ry += (0.0025 - rotationRef.current.ry) * 0.05;
@@ -124,7 +130,6 @@ export function TechSphere3D() {
     const dx = e.clientX - lastMousePosRef.current.x;
     const dy = e.clientY - lastMousePosRef.current.y;
     lastMousePosRef.current = { x: e.clientX, y: e.clientY };
-
     rotationRef.current.ry = dx * 0.004;
     rotationRef.current.rx = -dy * 0.004;
   };
@@ -145,7 +150,6 @@ export function TechSphere3D() {
     const dx = e.touches[0].clientX - lastMousePosRef.current.x;
     const dy = e.touches[0].clientY - lastMousePosRef.current.y;
     lastMousePosRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-
     rotationRef.current.ry = dx * 0.005;
     rotationRef.current.rx = -dy * 0.005;
   };
@@ -155,15 +159,15 @@ export function TechSphere3D() {
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-cyan-500/20 bg-[#080E21] p-6 shadow-[0_20px_60px_rgba(5,8,20,0.8)]">
-      <div className="flex w-full items-center justify-between border-b border-cyan-500/15 pb-4">
+    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-cyan-500/20 bg-[#080E21] p-4 sm:p-6 shadow-[0_20px_60px_rgba(5,8,20,0.8)]">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 border-b border-cyan-500/15 pb-3.5">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-cyanCore animate-spin-slow" />
-          <span className="text-xs font-bold tracking-wider text-white uppercase">
+          <Sparkles className="h-4 w-4 text-cyanCore animate-pulse" />
+          <span className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase">
             3D Holographic Tech Sphere
           </span>
         </div>
-        <span className="text-xs font-mono text-cyanCore">Click & Drag to Rotate</span>
+        <span className="text-[11px] font-mono text-cyanCore">Drag to Rotate</span>
       </div>
 
       <div
@@ -175,15 +179,17 @@ export function TechSphere3D() {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="relative my-6 h-[400px] w-full max-w-[400px] cursor-grab active:cursor-grabbing select-none"
+        style={{ height: `${stageSize}px` }}
+        className="relative my-4 w-full max-w-[380px] cursor-grab active:cursor-grabbing select-none overflow-hidden"
       >
-        {/* Soft Ambient Beacon */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-32 w-32 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-2xl pointer-events-none" />
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-28 w-28 rounded-full bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 blur-2xl pointer-events-none" />
 
-        {/* Orbiting 3D Nodes */}
         {items.map((item) => {
-          const depth = (item.z + 165) / 330; // 0 (back) to 1 (front)
-          const scale = 0.75 + depth * 0.45;
+          const px = item.x * radius;
+          const py = item.y * radius;
+          const pz = item.z * radius;
+          const depth = (pz + radius) / (radius * 2 || 1);
+          const scale = 0.72 + depth * 0.42;
           const opacity = 0.35 + depth * 0.65;
           const zIndex = Math.round(depth * 100);
 
@@ -191,7 +197,7 @@ export function TechSphere3D() {
             <div
               key={item.name}
               style={{
-                transform: `translate3d(${item.x + 200}px, ${item.y + 200}px, 0px) translate(-50%, -50%) scale(${scale})`,
+                transform: `translate3d(${px + center}px, ${py + center}px, 0px) translate(-50%, -50%) scale(${scale})`,
                 opacity,
                 zIndex
               }}
@@ -199,16 +205,18 @@ export function TechSphere3D() {
                 setActiveItem(item);
                 sounds.playHover();
               }}
-              className="absolute left-0 top-0 transition-transform duration-75"
+              className="absolute left-0 top-0"
             >
               <button
-                className="group flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#080E21]/90 px-3 py-1.5 text-xs font-medium backdrop-blur-xl transition-colors duration-200 hover:border-white/25"
+                type="button"
+                onClick={() => setActiveItem(item)}
+                className="group flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#080E21]/95 px-2.5 py-1 text-[10px] sm:text-xs font-medium backdrop-blur-xl transition-colors duration-200 hover:border-cyan-400/50"
                 style={{
-                  boxShadow: depth > 0.7 ? `0 0 15px ${item.color}35` : undefined
+                  boxShadow: depth > 0.7 ? `0 0 14px ${item.color}35` : undefined
                 }}
               >
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-1.5 w-1.5 rounded-full shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
                 <span className="text-white group-hover:text-cyan-100 whitespace-nowrap">
@@ -220,19 +228,18 @@ export function TechSphere3D() {
         })}
       </div>
 
-      {/* Active Selection Telemetry Banner */}
-      <div className="w-full rounded-2xl border border-cyan-500/15 bg-[#0C132C] p-3 text-center transition-all duration-300">
+      <div className="w-full rounded-2xl border border-cyan-500/15 bg-[#0C132C] p-3 text-center">
         {activeItem ? (
-          <div className="flex items-center justify-between text-xs sm:text-sm">
-            <span className="font-bold text-white">{activeItem.name}</span>
-            <span className="rounded-md bg-cyan-500/20 px-2 py-0.5 font-mono text-cyanCore border border-cyan-500/40 font-semibold">
+          <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <span className="font-bold text-white truncate">{activeItem.name}</span>
+            <span className="shrink-0 rounded-md bg-cyan-500/20 px-2 py-0.5 font-mono text-[11px] text-cyanCore border border-cyan-500/40 font-semibold">
               {activeItem.category}
             </span>
           </div>
         ) : (
-          <p className="text-xs text-slate-400 flex items-center justify-center gap-2">
-            <Terminal className="h-3.5 w-3.5 text-cyanCore" />
-            Hover over any orbiting node to inspect proficiency
+          <p className="text-[11px] sm:text-xs text-slate-400 flex items-center justify-center gap-2">
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-cyanCore" />
+            <span>Tap or hover any node to inspect stack category</span>
           </p>
         )}
       </div>

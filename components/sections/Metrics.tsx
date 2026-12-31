@@ -13,8 +13,8 @@ export function Metrics() {
             key={metric.label}
             initial={false}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: index * 0.04 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.38, delay: index * 0.05 }}
             onMouseEnter={() => sounds.playHover()}
             className="group relative overflow-hidden rounded-xl border border-cyan-500/15 bg-[#0C132C] p-3 sm:p-4 text-center transition-all duration-300 hover:border-cyan-500/40 hover:bg-[#0E1736]"
           >

@@ -224,7 +224,7 @@ export function Projects({
                         className={buttonVariants({
                           variant: "secondary",
                           size: "sm",
-                          className: "flex-1 justify-center rounded-xl border border-cyan-500/30 bg-[#0C132C] text-xs font-semibold text-cyanCore hover:bg-cyan-500/20"
+                          className: "flex-1 min-w-[120px] min-h-[40px] justify-center rounded-xl border border-cyan-500/30 bg-[#0C132C] text-xs font-semibold text-cyanCore hover:bg-cyan-500/20"
                         })}
                       >
                         <Info className="mr-1.5 h-3.5 w-3.5" />
@@ -241,7 +241,7 @@ export function Projects({
                           className={buttonVariants({
                             variant: action.type === "live" ? "primary" : "secondary",
                             size: "sm",
-                            className: `flex-1 justify-center rounded-xl text-xs font-bold ${
+                            className: `flex-1 min-w-[130px] min-h-[40px] justify-center rounded-xl text-xs font-bold ${
                               action.type === "live"
                                 ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:from-cyan-400 hover:to-blue-500 shadow-[0_0_15px_rgba(0,242,254,0.3)]"
                                 : "border border-white/10 bg-[#0C132C] text-white hover:border-cyan-500/40"
